@@ -57,7 +57,8 @@ $('swap').addEventListener('click', () => {
 }));
 
 // Listen to both events: some browsers fire only 'change' for <select>.
-['layout', 'gap', 'bg', 'fs', 'fc', 'cap0', 'cap1', 'sc0', 'sc1', 'outsize'].forEach(id =>
+['layout', 'gap', 'bg', 'fs', 'fc', 'cap0', 'cap1', 'sc0', 'sc1', 'outsize',
+ 'wmText', 'wmPos', 'wmSize', 'wmOpacity', 'wmColor'].forEach(id =>
   ['input', 'change'].forEach(ev => $(id).addEventListener(ev, draw)));
 
 // Photos in output order (left/top first), with their caption and scale.
@@ -83,6 +84,7 @@ function draw() {
     ctx.fillStyle = '#888'; ctx.font = '28px system-ui, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('Add photos to start', 400, 225);
+    drawWatermark(800, 450); // so typing a watermark shows before photos are added
     $('info').textContent = '';
     return;
   }
@@ -154,7 +156,40 @@ function draw() {
     }
   }
 
+  drawWatermark(W, H);
+
   $('info').textContent = `${canvas.width} × ${canvas.height} px`;
+}
+
+// Text watermark drawn in logical units on top of the finished layout (so it is exported too).
+function drawWatermark(W, H) {
+  const text = ($('wmText').value || '').trim();
+  if (!text) return;
+
+  const size = Math.max(12, Math.round(Math.min(W, H) * (+$('wmSize').value / 100)));
+  const pad = Math.round(size * 0.6);
+  ctx.save();
+  ctx.font = `${size}px system-ui, sans-serif`;
+  ctx.globalAlpha = +$('wmOpacity').value / 100;
+  ctx.fillStyle = $('wmColor').value;
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = size * 0.15;
+  ctx.textBaseline = 'middle';
+
+  const pos = $('wmPos').value;
+  const left = pos.endsWith('l');
+  const top = pos.startsWith('t');
+  let x, y;
+  if (pos === 'center') {
+    ctx.textAlign = 'center';
+    x = W / 2; y = H / 2;
+  } else {
+    ctx.textAlign = left ? 'left' : 'right';
+    x = left ? pad : W - pad;
+    y = top ? pad : H - pad;
+  }
+  ctx.fillText(text, x, y);
+  ctx.restore();
 }
 
 $('dl').addEventListener('click', () => {
