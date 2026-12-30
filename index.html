@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- No network access allowed: photos never leave the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Meld</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Meld</h1>
+  <p>Combine two photos into one. Everything runs in your browser; nothing is uploaded or stored.</p>
+</header>
+
+<main>
+  <div class="slots" id="slots">
+    <div class="photo" data-i="0">
+      <label class="slot" id="slotA">
+        <input type="file" accept="image/*" hidden>
+        <img alt="Photo 1">
+        <span>Photo 1: click or drop</span>
+      </label>
+      <label class="f">Caption 1
+        <input type="text" id="cap0" placeholder="e.g. Booster box">
+      </label>
+      <label class="f">Size 1 <output id="sz0">100%</output>
+        <input type="range" id="sc0" min="25" max="200" step="5" value="100">
+      </label>
+    </div>
+    <div class="photo" data-i="1">
+      <label class="slot" id="slotB">
+        <input type="file" accept="image/*" hidden>
+        <img alt="Photo 2">
+        <span>Photo 2: click or drop</span>
+      </label>
+      <label class="f">Caption 2
+        <input type="text" id="cap1" placeholder="e.g. Collectr price">
+      </label>
+      <label class="f">Size 2 <output id="sz1">100%</output>
+        <input type="range" id="sc1" min="25" max="200" step="5" value="100">
+      </label>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label class="f">Layout
+      <select id="layout">
+        <option value="horizontal">Horizontal (side by side)</option>
+        <option value="vertical">Vertical (stacked)</option>
+      </select>
+    </label>
+    <label class="f">Gap
+      <input type="range" id="gap" min="0" max="10" step="0.5" value="2">
+    </label>
+    <label class="f">Output size (longest side)
+      <select id="outsize">
+        <option value="auto">Auto (original size)</option>
+        <option value="1024">1024 px</option>
+        <option value="2048">2048 px</option>
+        <option value="4096">4096 px</option>
+      </select>
+    </label>
+    <label class="f">Background
+      <input type="color" id="bg" value="#ffffff">
+    </label>
+    <label class="f">Caption size
+      <input type="range" id="fs" min="2" max="12" step="0.5" value="5">
+    </label>
+    <label class="f">Caption color
+      <input type="color" id="fc" value="#111111">
+    </label>
+    <div class="f end">
+      <button class="alt" id="swap">Swap photos</button>
+    </div>
+  </div>
+
+  <div class="preview">
+    <canvas id="out" width="800" height="450"></canvas>
+    <div id="info"></div>
+    <div class="export">
+      <select id="fmt">
+        <option value="png">PNG</option>
+        <option value="jpeg">JPEG</option>
+      </select>
+      <label class="f inline">JPEG quality
+        <input type="range" id="q" min="50" max="100" value="92">
+      </label>
+      <button id="dl" disabled>Download</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
